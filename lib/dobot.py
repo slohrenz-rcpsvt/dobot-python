@@ -1,7 +1,7 @@
 from time import sleep
 
 from lib.interface import Interface
-
+import math
 
 class Dobot:
     def __init__(self, port):
@@ -92,3 +92,19 @@ class Dobot:
         self.interface.start_queue()
         if wait:
             self.wait(queue_index)
+
+    def draw_circle(self, center, diameter):
+        self.interface.stop_queue()
+        # Draw circle
+        path = []
+        steps = 24
+        for i in range(steps + 2):
+            x = math.cos(((math.pi * 2) / steps) * i)
+            y = math.sin(((math.pi * 2) / steps) * i)
+
+            path.append([center[0] + x * diameter, center[1] + y * diameter, center[2]])
+        self.follow_path(path)
+
+        
+
+        # Draw circle
